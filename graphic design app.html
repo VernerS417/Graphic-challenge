@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klientský Brief Generátor</title>
+
+<style>
+body{
+margin:0;
+font-family:"Segoe UI",sans-serif;
+background:radial-gradient(circle at top,#1a1a1a,#000 70%);
+color:#f5f5f5;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+header{
+text-align:center;
+padding:40px 20px;
+border-bottom:1px solid rgba(212,175,55,.3);
+}
+
+h1{
+letter-spacing:3px;
+background:linear-gradient(135deg,#d4af37,#f3e2a9);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.container{
+max-width:1000px;
+margin:60px auto;
+padding:20px;
+}
+
+.card{
+background:linear-gradient(145deg,#111,#1b1b1b);
+padding:40px;
+border-radius:25px;
+border:1px solid rgba(212,175,55,.25);
+box-shadow:0 10px 30px rgba(212,175,55,.1);
+}
+
+button{
+padding:12px 30px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+background:linear-gradient(135deg,#b8962e,#f0d78c);
+font-weight:bold;
+color:#111;
+margin-top:20px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px rgba(212,175,55,.6);
+}
+
+pre{
+white-space:pre-wrap;
+line-height:1.6;
+font-size:15px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>KLIENTSKÝ BRIEF GENERÁTOR</h1>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Vygenerované zadání</h2>
+<pre id="assignment">
+Klikni na tlačítko pro generování profesionálního zadání.
+</pre>
+<button onclick="generateAssignment()">Generovat zadání</button>
+</div>
+</div>
+
+<script>
+function generateAssignment(){
+
+const brands=[
+"VELMORÉ Atelier",
+"NOCTYRA Studio",
+"AURELIX Group",
+"LUXENTA Beauty",
+"ARCOVIA Architecture",
+"ZENTHRA Tech",
+"MONVIRA Café",
+"ELVARO Fashion House"
+];
+
+const industries=[
+"luxusní kosmetika",
+"architektonické studio",
+"prémiová kavárna",
+"technologický startup",
+"fashion značka",
+"realitní kancelář"
+];
+
+const deliverables=[
+{
+name:"Kompletní vizuální identita",
+outputs:"Logo (SVG, PNG), barevná paleta, typografie, vizitka, hlavičkový papír, social media šablony, brand manuál"
+},
+{
+name:"Logo + Brand manuál",
+outputs:"Logo ve variantách (barevná, černobílá), ochranná zóna, typografie, definice barev, pravidla použití"
+},
+{
+name:"Landing page design",
+outputs:"Desktop + mobilní verze, UI prvky, hero sekce, CTA prvky, wireframe struktura"
+},
+{
+name:"Produktový obal",
+outputs:"Design obalu, tisková data PDF, 3D mockup, vizualizace produktu"
+}
+];
+
+const targetGroups=[
+"ženy 25–45 let orientované na luxus a kvalitu",
+"manažeři a podnikatelé",
+"mladá moderní generace 18–30 let",
+"investoři a startup komunita",
+"designově orientovaní zákazníci"
+];
+
+const toneOfVoice=[
+"sebevědomý a prémiový",
+"moderní a inovativní",
+"minimalistický a čistý",
+"odvážný a výrazný"
+];
+
+const palettes=[
+"Černá (#000000) + Zlatá (#D4AF37)",
+"Tmavě modrá (#0B1C2D) + Zlatá (#C6A75E)",
+"Smrkově zelená (#0E3B2E) + Krémová (#F5F1E8)"
+];
+
+const restrictions=[
+"nepoužívat generické fonty (Arial, Times New Roman)",
+"vyhnout se stock ikonám",
+"nepoužívat více než 3 hlavní barvy",
+"žádné klišé symboly (žárovka, planeta, šipky)"
+];
+
+const deadlines=["7 dní","14 dní","21 dní","30 dní"];
+
+let brand=brands[Math.floor(Math.random()*brands.length)];
+let industry=industries[Math.floor(Math.random()*industries.length)];
+let deliverable=deliverables[Math.floor(Math.random()*deliverables.length)];
+let target=targetGroups[Math.floor(Math.random()*targetGroups.length)];
+let tone=toneOfVoice[Math.floor(Math.random()*toneOfVoice.length)];
+let palette=palettes[Math.floor(Math.random()*palettes.length)];
+let restriction=restrictions[Math.floor(Math.random()*restrictions.length)];
+let deadline=deadlines[Math.floor(Math.random()*deadlines.length)];
+
+let brief=`
+KLIENT: ${brand}
+OBOR: ${industry}
+
+CÍL PROJEKTU:
+Vytvořit ${deliverable.name}, která odliší značku od konkurence a podpoří její prémiové postavení na trhu.
+
+CÍLOVÁ SKUPINA:
+${target}
+
+TONE OF VOICE:
+${tone}
+
+VIZUÁLNÍ SMĚR:
+Barevná paleta: ${palette}
+
+POŽADOVANÉ VÝSTUPY:
+${deliverable.outputs}
+
+OMEZENÍ:
+${restriction}
+
+DEADLINE:
+${deadline}
+`;
+
+let el=document.getElementById("assignment");
+el.innerText="";
+let i=0;
+
+function typeWriter(){
+if(i<brief.length){
+el.innerText+=brief.charAt(i);
+i++;
+setTimeout(typeWriter,8);
+}
+}
+
+typeWriter();
+}
+</script>
+
+</body>
+</html>
